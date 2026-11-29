@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: دریافت کد پروژه
+      - name: دریافت کد مخزن
         uses: actions/checkout@v4
 
       - name: نصب Java 17
@@ -29,6 +29,11 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: استخراج سورس پروژه
+        run: |
+          test -f JahanNama_v1.12.0_Signed_Source.zip
+          unzip -o JahanNama_v1.12.0_Signed_Source.zip -d "$GITHUB_WORKSPACE"
 
       - name: بررسی فایل‌های پروژه
         run: |
